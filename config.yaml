@@ -24,6 +24,12 @@ keywords:
   - 그로스 마케팅
   - 채용형 인턴
   - 시니어 서비스
+  # 숏폼 PD / 영상 편집 계열
+  - 숏폼 PD
+  - 영상 편집
+  - 숏폼 영상
+  - SNS PD
+  - 영상 기획
 sites:
   saramin: "https://www.saramin.co.kr/zf_user/search/recruit?searchType=search&searchword={keyword}"
   jobkorea: "https://www.jobkorea.co.kr/Search/?stext={keyword}&Page_No={page}"

@@ -254,23 +254,306 @@ HTML_TEMPLATE = """<!DOCTYPE html>
     .page-btn.active { background: rgba(108,99,255,0.3); color: #fff; border-color: rgba(108,99,255,0.5); }
     .page-btn:disabled { opacity: 0.3; cursor: not-allowed; }
 
+    /* ── 프로필 히어로 ── */
+    .profile-hero {
+      max-width: 1400px; margin: 0 auto 8px;
+      padding: 0 40px; position: relative; z-index: 1;
+    }
+    .profile-card {
+      background: linear-gradient(135deg, rgba(108,99,255,0.12) 0%, rgba(255,101,132,0.08) 100%);
+      border: 1px solid rgba(108,99,255,0.25);
+      border-radius: var(--radius); padding: 28px 32px;
+      backdrop-filter: blur(16px); animation: fadeUp 0.4s ease both;
+      display: flex; align-items: center; gap: 24px; flex-wrap: wrap;
+    }
+    .profile-avatar {
+      width: 64px; height: 64px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      display: flex; align-items: center; justify-content: center;
+      font-size: 28px; font-weight: 700; color: #fff; flex-shrink: 0;
+      box-shadow: 0 4px 24px rgba(108,99,255,0.35);
+    }
+    .profile-info { flex: 1; min-width: 200px; }
+    .profile-name {
+      font-size: 20px; font-weight: 700; color: #fff; margin-bottom: 4px;
+    }
+    .profile-role {
+      font-size: 13px; color: #a89fff; font-weight: 500; margin-bottom: 8px;
+    }
+    .profile-tags { display: flex; gap: 6px; flex-wrap: wrap; }
+    .profile-tag {
+      display: inline-block; padding: 3px 10px; border-radius: 100px;
+      font-size: 11px; font-weight: 600; letter-spacing: 0.3px;
+    }
+    .tag-content { background: rgba(255,101,132,0.15); color: #ff8fa5; border: 1px solid rgba(255,101,132,0.3); }
+    .tag-ai { background: rgba(108,99,255,0.15); color: #b0aaff; border: 1px solid rgba(108,99,255,0.3); }
+    .tag-pm { background: rgba(67,233,123,0.12); color: #5debb8; border: 1px solid rgba(67,233,123,0.25); }
+    .tag-video { background: rgba(255,193,7,0.15); color: #ffc86e; border: 1px solid rgba(255,193,7,0.28); }
+
+    /* ── 추천 공고 사이트 카드 ── */
+    .sites-section {
+      max-width: 1400px; margin: 0 auto;
+      padding: 16px 40px 8px; position: relative; z-index: 1;
+    }
+    .sites-section-title {
+      font-size: 11px; font-weight: 700; color: var(--text-muted);
+      text-transform: uppercase; letter-spacing: 2px; margin-bottom: 14px;
+      display: flex; align-items: center; gap: 10px;
+    }
+    .sites-section-title::before {
+      content: ''; display: inline-block; width: 4px; height: 14px;
+      border-radius: 2px;
+      background: linear-gradient(to bottom, #ff6584, #ffc86e);
+      flex-shrink: 0;
+    }
+    .sites-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 14px;
+    }
+    .site-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 20px 22px;
+      backdrop-filter: blur(12px); animation: fadeUp 0.5s ease both;
+      transition: transform 0.25s, box-shadow 0.25s, border-color 0.25s;
+    }
+    .site-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 28px rgba(108,99,255,0.15);
+      border-color: rgba(108,99,255,0.3);
+    }
+    .site-card-header {
+      display: flex; align-items: center; gap: 10px; margin-bottom: 10px;
+    }
+    .site-card-icon {
+      width: 36px; height: 36px; border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 18px; flex-shrink: 0;
+    }
+    .site-card-name { font-size: 15px; font-weight: 700; color: #fff; }
+    .site-card-desc { font-size: 12px; color: var(--text-muted); line-height: 1.5; margin-bottom: 12px; }
+    .site-card-links { display: flex; gap: 6px; flex-wrap: wrap; }
+    .site-search-link {
+      display: inline-flex; align-items: center; gap: 4px;
+      padding: 4px 10px; border-radius: 6px;
+      font-size: 11px; font-weight: 600; text-decoration: none;
+      transition: background 0.2s, transform 0.15s;
+    }
+    .site-search-link:hover { transform: scale(1.05); }
+
+    .sc-saramin .site-card-icon { background: rgba(255,160,0,0.15); color: #ffc86e; }
+    .sc-saramin .site-search-link { background: rgba(255,160,0,0.12); color: #ffc86e; border: 1px solid rgba(255,160,0,0.25); }
+    .sc-saramin .site-search-link:hover { background: rgba(255,160,0,0.25); }
+
+    .sc-jobkorea .site-card-icon { background: rgba(0,198,255,0.12); color: #6ee7ff; }
+    .sc-jobkorea .site-search-link { background: rgba(0,198,255,0.1); color: #6ee7ff; border: 1px solid rgba(0,198,255,0.22); }
+    .sc-jobkorea .site-search-link:hover { background: rgba(0,198,255,0.22); }
+
+    .sc-wanted .site-card-icon { background: rgba(108,99,255,0.15); color: #b0aaff; }
+    .sc-wanted .site-search-link { background: rgba(108,99,255,0.12); color: #b0aaff; border: 1px solid rgba(108,99,255,0.25); }
+    .sc-wanted .site-search-link:hover { background: rgba(108,99,255,0.25); }
+
+    .sc-jumpit .site-card-icon { background: rgba(0,210,130,0.12); color: #00d282; }
+    .sc-jumpit .site-search-link { background: rgba(0,210,130,0.1); color: #00d282; border: 1px solid rgba(0,210,130,0.22); }
+    .sc-jumpit .site-search-link:hover { background: rgba(0,210,130,0.22); }
+
+    .sc-linkareer .site-card-icon { background: rgba(67,233,123,0.12); color: #5debb8; }
+    .sc-linkareer .site-search-link { background: rgba(67,233,123,0.1); color: #5debb8; border: 1px solid rgba(67,233,123,0.22); }
+    .sc-linkareer .site-search-link:hover { background: rgba(67,233,123,0.22); }
+
+    /* ── TOP 매칭 하이라이트 ── */
+    .top-matches {
+      max-width: 1400px; margin: 0 auto;
+      padding: 16px 40px 8px; position: relative; z-index: 1;
+    }
+    .top-matches-title {
+      font-size: 11px; font-weight: 700; color: var(--text-muted);
+      text-transform: uppercase; letter-spacing: 2px; margin-bottom: 14px;
+      display: flex; align-items: center; gap: 10px;
+    }
+    .top-matches-title::before {
+      content: ''; display: inline-block; width: 4px; height: 14px;
+      border-radius: 2px;
+      background: linear-gradient(to bottom, var(--accent), #5debb8);
+      flex-shrink: 0;
+    }
+    .top-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 14px;
+    }
+    .top-job-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 20px 22px;
+      backdrop-filter: blur(12px); animation: fadeUp 0.5s ease both;
+      transition: transform 0.25s, box-shadow 0.25s, border-color 0.25s;
+      position: relative; overflow: hidden;
+    }
+    .top-job-card::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+    }
+    .top-job-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 28px rgba(108,99,255,0.15);
+      border-color: rgba(108,99,255,0.3);
+    }
+    .top-job-rank {
+      position: absolute; top: 12px; right: 14px;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      color: #fff; font-size: 11px; font-weight: 700;
+      padding: 2px 8px; border-radius: 6px;
+    }
+    .top-job-company {
+      font-size: 12px; color: var(--text-muted); font-weight: 500; margin-bottom: 4px;
+    }
+    .top-job-title {
+      font-size: 14px; font-weight: 700; color: #fff; line-height: 1.4;
+      margin-bottom: 10px; padding-right: 50px;
+    }
+    .top-job-meta { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; }
+    .top-job-meta-tag {
+      display: inline-block; padding: 2px 8px; border-radius: 4px;
+      font-size: 10px; font-weight: 600;
+      background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1);
+      color: var(--text-muted);
+    }
+    .top-job-req {
+      font-size: 11px; color: var(--text-muted); line-height: 1.5;
+      margin-bottom: 12px;
+      overflow: hidden; text-overflow: ellipsis;
+      display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;
+    }
+    .top-job-footer { display: flex; justify-content: space-between; align-items: center; }
+    .top-job-deadline { font-size: 11px; color: #a89fff; font-weight: 500; }
+    .top-job-link {
+      display: inline-flex; align-items: center; gap: 4px;
+      background: rgba(108,99,255,0.14); border: 1px solid rgba(108,99,255,0.28);
+      color: #a89fff; text-decoration: none;
+      font-size: 11px; font-weight: 600; padding: 5px 12px; border-radius: 7px;
+      transition: background 0.2s, transform 0.15s;
+    }
+    .top-job-link:hover { background: rgba(108,99,255,0.3); transform: scale(1.05); }
+
     @keyframes fadeUp {
       from { opacity: 0; transform: translateY(14px); }
       to   { opacity: 1; transform: translateY(0); }
     }
     @media (max-width: 640px) {
-      header, .stats-grid, .main { padding-left: 16px; padding-right: 16px; }
+      header, .stats-grid, .main, .profile-hero, .sites-section, .top-matches { padding-left: 16px; padding-right: 16px; }
       h1 { font-size: 24px; }
+      .profile-card { padding: 20px; }
+      .sites-grid { grid-template-columns: 1fr; }
+      .top-grid { grid-template-columns: 1fr; }
     }
   </style>
 </head>
 <body>
 
 <header>
-  <div class="badge">Job Intelligence</div>
+  <div class="badge">Job Intelligence · Profile Match</div>
   <h1>채용 대시보드</h1>
-  <p class="subtitle">사람인 &amp; 잡코리아 실시간 크롤링 결과</p>
+  <p class="subtitle">사람인 · 잡코리아 · 원티드 · 점핏 · 링커리어 실시간 크롤링 결과</p>
 </header>
+
+<!-- 프로필 히어로 -->
+<div class="profile-hero">
+  <div class="profile-card">
+    <div class="profile-avatar">준</div>
+    <div class="profile-info">
+      <div class="profile-name">임준모</div>
+      <div class="profile-role">AI와 도구를 레버리지로 삼아 실행하는 디지털 콘텐츠 제작자 / 개발형 PM</div>
+      <div class="profile-tags">
+        <span class="profile-tag tag-content">콘텐츠 기획·제작</span>
+        <span class="profile-tag tag-ai">AI 워크플로우</span>
+        <span class="profile-tag tag-pm">서비스 기획 / PM</span>
+        <span class="profile-tag tag-video">숏폼 PD · 영상편집</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 추천 공고 사이트 -->
+<div class="sites-section">
+  <div class="sites-section-title">내 직무에 맞는 추천 공고 사이트</div>
+  <div class="sites-grid">
+
+    <div class="site-card sc-saramin" style="animation-delay:0s">
+      <div class="site-card-header">
+        <div class="site-card-icon">🔶</div>
+        <div class="site-card-name">사람인</div>
+      </div>
+      <div class="site-card-desc">국내 최대 규모 채용 플랫폼. 콘텐츠 기획, SNS 운영, 영상 편집 등 비IT 직군 공고가 가장 풍부합니다.</div>
+      <div class="site-card-links">
+        <a class="site-search-link" href="https://www.saramin.co.kr/zf_user/search/recruit?searchType=search&searchword=%EC%BD%98%ED%85%90%EC%B8%A0+%EA%B8%B0%ED%9A%8D" target="_blank">콘텐츠 기획</a>
+        <a class="site-search-link" href="https://www.saramin.co.kr/zf_user/search/recruit?searchType=search&searchword=SNS+%EB%A7%88%EC%BC%80%ED%8C%85" target="_blank">SNS 마케팅</a>
+        <a class="site-search-link" href="https://www.saramin.co.kr/zf_user/search/recruit?searchType=search&searchword=%EC%88%8F%ED%8F%BC+PD" target="_blank">숏폼 PD</a>
+        <a class="site-search-link" href="https://www.saramin.co.kr/zf_user/search/recruit?searchType=search&searchword=AI+%EA%B8%B0%ED%9A%8D" target="_blank">AI 기획</a>
+        <a class="site-search-link" href="https://www.saramin.co.kr/zf_user/search/recruit?searchType=search&searchword=%EC%98%81%EC%83%81+%ED%8E%B8%EC%A7%91" target="_blank">영상 편집</a>
+      </div>
+    </div>
+
+    <div class="site-card sc-jobkorea" style="animation-delay:0.05s">
+      <div class="site-card-header">
+        <div class="site-card-icon">🔷</div>
+        <div class="site-card-name">잡코리아</div>
+      </div>
+      <div class="site-card-desc">대기업·중견기업 공고 비중이 높습니다. PM, 서비스 기획, 바이럴 마케팅 직무 검색에 최적화.</div>
+      <div class="site-card-links">
+        <a class="site-search-link" href="https://www.jobkorea.co.kr/Search/?stext=PM" target="_blank">PM</a>
+        <a class="site-search-link" href="https://www.jobkorea.co.kr/Search/?stext=%EC%84%9C%EB%B9%84%EC%8A%A4+%EA%B8%B0%ED%9A%8D" target="_blank">서비스 기획</a>
+        <a class="site-search-link" href="https://www.jobkorea.co.kr/Search/?stext=%EB%B0%94%EC%9D%B4%EB%9F%B4+%EB%A7%88%EC%BC%80%ED%8C%85" target="_blank">바이럴 마케팅</a>
+        <a class="site-search-link" href="https://www.jobkorea.co.kr/Search/?stext=%EC%BD%98%ED%85%90%EC%B8%A0+%EA%B8%B0%ED%9A%8D" target="_blank">콘텐츠 기획</a>
+      </div>
+    </div>
+
+    <div class="site-card sc-wanted" style="animation-delay:0.1s">
+      <div class="site-card-header">
+        <div class="site-card-icon">🟣</div>
+        <div class="site-card-name">원티드</div>
+      </div>
+      <div class="site-card-desc">IT 스타트업·유니콘 기업 공고 중심. AI 기획, 프로덕트 매니저(PM), 그로스 마케팅 포지션 강세.</div>
+      <div class="site-card-links">
+        <a class="site-search-link" href="https://www.wanted.co.kr/search?query=AI+%EA%B8%B0%ED%9A%8D&tab=position" target="_blank">AI 기획</a>
+        <a class="site-search-link" href="https://www.wanted.co.kr/search?query=%ED%94%84%EB%A1%9C%EB%8D%95%ED%8A%B8+%EB%A7%A4%EB%8B%88%EC%A0%80&tab=position" target="_blank">프로덕트 매니저</a>
+        <a class="site-search-link" href="https://www.wanted.co.kr/search?query=%EA%B7%B8%EB%A1%9C%EC%8A%A4+%EB%A7%88%EC%BC%80%ED%8C%85&tab=position" target="_blank">그로스 마케팅</a>
+      </div>
+    </div>
+
+    <div class="site-card sc-jumpit" style="animation-delay:0.15s">
+      <div class="site-card-header">
+        <div class="site-card-icon">🟢</div>
+        <div class="site-card-name">점핏</div>
+      </div>
+      <div class="site-card-desc">IT/기획 직군 전문 플랫폼. 신입·경력 무관 필터가 강력하고, PM/기획자 포지션이 잘 정리되어 있습니다.</div>
+      <div class="site-card-links">
+        <a class="site-search-link" href="https://www.jumpit.co.kr/positions?keyword=PM" target="_blank">PM</a>
+        <a class="site-search-link" href="https://www.jumpit.co.kr/positions?keyword=%EA%B8%B0%ED%9A%8D" target="_blank">기획</a>
+        <a class="site-search-link" href="https://www.jumpit.co.kr/positions?keyword=%EC%BD%98%ED%85%90%EC%B8%A0" target="_blank">콘텐츠</a>
+      </div>
+    </div>
+
+    <div class="site-card sc-linkareer" style="animation-delay:0.2s">
+      <div class="site-card-header">
+        <div class="site-card-icon">🌿</div>
+        <div class="site-card-name">링커리어</div>
+      </div>
+      <div class="site-card-desc">채용형 인턴·신입 특화 플랫폼. 대기업·공기업 인턴 공고와 직무 체험 프로그램이 집중되어 있습니다.</div>
+      <div class="site-card-links">
+        <a class="site-search-link" href="https://linkareer.com/list/recruit?filterBy_activityTypes=JOB&keyword=%EC%BD%98%ED%85%90%EC%B8%A0+%EA%B8%B0%ED%9A%8D" target="_blank">콘텐츠 기획</a>
+        <a class="site-search-link" href="https://linkareer.com/list/recruit?filterBy_activityTypes=JOB&keyword=%EB%A7%88%EC%BC%80%ED%8C%85" target="_blank">마케팅</a>
+        <a class="site-search-link" href="https://linkareer.com/list/recruit?filterBy_activityTypes=JOB&keyword=%EC%B1%84%EC%9A%A9%ED%98%95+%EC%9D%B8%ED%84%B4" target="_blank">채용형 인턴</a>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- TOP 매칭 공고 -->
+<div class="top-matches">
+  <div class="top-matches-title">프로필 기반 TOP 매칭 공고</div>
+  <div class="top-grid" id="topGrid"></div>
+</div>
 
 <div class="stats-grid" id="statsGrid"></div>
 
@@ -322,13 +605,52 @@ HTML_TEMPLATE = """<!DOCTYPE html>
   const ALL_JOBS   = __ALL_JOBS__;
   const CHART_DATA = __CHART_DATA__;
 
+  // ── TOP 매칭 공고 렌더 (스코어 상위 8개) ──
+  const topJobs = ALL_JOBS.filter(j => j.score > 0).slice(0, 8);
+  const topGrid = document.getElementById('topGrid');
+  topJobs.forEach((job, i) => {
+    const dc = (() => {
+      if (!job.deadline || job.deadline === '상시' || job.deadline === '-') return 'dl-open';
+      try {
+        const days = (new Date(job.deadline.replace(/[.]/g, '-')) - new Date()) / 86400000;
+        return days <= 7 ? 'dl-urgent' : 'dl-normal';
+      } catch(e) { return 'dl-normal'; }
+    })();
+    const el = document.createElement('div');
+    el.className = 'top-job-card';
+    el.style.animationDelay = (i * 0.06) + 's';
+    el.innerHTML = `
+      <div class="top-job-rank">${i + 1}위</div>
+      <div class="top-job-company">${job.company}</div>
+      <div class="top-job-title">${job.title}</div>
+      <div class="top-job-meta">
+        <span class="top-job-meta-tag">${job.site || '기타'}</span>
+        <span class="top-job-meta-tag">${job.experience || '미기재'}</span>
+        <span class="top-job-meta-tag">${job.location || '미기재'}</span>
+        <span class="top-job-meta-tag">${job.company_size || '미기재'}</span>
+      </div>
+      <div class="top-job-req">${job.requirements}</div>
+      <div class="top-job-footer">
+        <span class="top-job-deadline ${dc}">마감: ${job.deadline}</span>
+        <a class="top-job-link" href="${job.link}" target="_blank">
+          <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
+            <polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/>
+          </svg>지원하기</a>
+      </div>`;
+    topGrid.appendChild(el);
+  });
+
   // ── 통계 카드 ──
   const maxIdx = CHART_DATA.counts.indexOf(Math.max(...CHART_DATA.counts));
+  const topKeyword = CHART_DATA.labels[maxIdx] || '-';
   [
     { label: '총 공고 수',   value: ALL_JOBS.length },
     { label: '검색 키워드',  value: CHART_DATA.labels.length },
-    { label: '최다 키워드',  value: CHART_DATA.labels[maxIdx] || '-' },
+    { label: '최다 키워드',  value: topKeyword },
     { label: '최다 건수',    value: Math.max(...CHART_DATA.counts) },
+    { label: 'TOP 매칭',     value: topJobs.length + '건' },
+    { label: '프로필 적합도', value: topJobs.length > 0 ? Math.round(topJobs[0].score) + 'pt' : '-' },
   ].forEach((s, i) => {
     const el = document.createElement('div');
     el.className = 'stat-card';
